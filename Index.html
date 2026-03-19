@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bhupen OS</title>
+
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      background: black;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+    }
+
+    button {
+      padding: 10px;
+      background: black;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      cursor: pointer;
+    }
+
+    #terminal {
+      display: none;
+      text-align: left;
+    }
+
+    #box {
+      border: 1px solid #00ff00;
+      padding: 10px;
+      height: 250px;
+      overflow-y: auto;
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>🔐 BHUPEN OS LOGIN</h2>
+  <input type="text" id="user" placeholder="Username">
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="error"></p>
+</div>
+
+<!-- TERMINAL -->
+<div id="terminal">
+  <h1>💻 BHUPEN OS 😈</h1>
+
+  <div id="box">
+    <p>> System Started...</p>
+  </div>
+
+  <input type="text" id="cmd" placeholder="Type command" onkeydown="run(event)">
+</div>
+
+<script>
+// LOGIN
+function login(){
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
+
+  if(u === "bhupen" && p === "9999"){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("terminal").style.display = "block";
+  } else {
+    document.getElementById("error").innerHTML = "❌ Access Denied";
+  }
+}
+
+// TERMINAL
+function run(e){
+  if(e.key === "Enter"){
+    let cmd = document.getElementById("cmd").value.trim().toLowerCase();
+    let box = document.getElementById("box");
+
+    addLine(box, "> " + cmd);
+
+    if(cmd === "hack"){
+      fakeHack(box);
+    }
+    else if(cmd === "scan"){
+      fakeScan(box);
+    }
+    else if(cmd === "password"){
+      crackPassword(box);
+    }
+    else if(cmd === "instagram"){
+      addLine(box, "Opening Instagram... 📱");
+    }
+    else if(cmd === "owner"){
+      addLine(box, "System Owner: Bhupen 😎");
+    }
+    else if(cmd === "help"){
+      addLine(box, "Commands: hack, scan, password, instagram, owner, clear");
+    }
+    else if(cmd === "clear"){
+      box.innerHTML = "";
+    }
+    else{
+      addLine(box, "Unknown command ❌");
+    }
+
+    document.getElementById("cmd").value = "";
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+function addLine(box, text){
+  let p = document.createElement("p");
+  p.innerHTML = text;
+  box.appendChild(p);
+}
+
+// ANIMATIONS
+function fakeHack(box){
+  runSteps(box, [
+    "Connecting to server...",
+    "Bypassing firewall...",
+    "Accessing database...",
+    "Decrypting passwords...",
+    "Uploading virus...",
+    "Access Granted 🔓"
+  ]);
+}
+
+function fakeScan(box){
+  runSteps(box, [
+    "Scanning network... 📡",
+    "Detecting devices...",
+    "Target found: 192.168.0.1",
+    "Collecting data...",
+    "Scan Complete ✅"
+  ]);
+}
+
+function crackPassword(box){
+  runSteps(box, [
+    "Brute force attack started...",
+    "Trying passwords...",
+    "Accessing database...",
+    "Password found: ********",
+    "Decrypted: 9999 🔓"
+  ]);
+}
+
+function runSteps(box, steps){
+  let i = 0;
+  function next(){
+    if(i < steps.length){
+      addLine(box, steps[i]);
+      i++;
+      setTimeout(next, 600);
+    }
+  }
+  next();
+}
+
+// MATRIX
+let canvas = document.getElementById("matrix");
+let ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+let letters = "01BHUPEN".split("");
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = [];
+
+for(let i = 0; i < columns; i++){
+  drops[i] = 1;
+}
+
+function draw(){
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#0F0";
+  ctx.font = fontSize + "px monospace";
+
+  for(let i = 0; i < drops.length; i++){
+    let text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+    if(drops[i]*fontSize > canvas.height && Math.random() > 0.975){
+      drops[i] = 0;
+    }
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>
